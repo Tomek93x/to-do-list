@@ -1,19 +1,32 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Task Form</title>
+    <link rel="stylesheet" href="{% static 'catalog/css/styles.css' %}">
 </head>
 <body>
-    {% include "sidebar.html" %}
+    <div class="sidebar">
+        <h2>Menu</h2>
+        <nav>
+            <a href="{% url 'task_list' %}">Home</a>
+            <a href="{% url 'tag_list' %}">Tags</a>
+        </nav>
+    </div>
 
-    <h1>Add / Edit Task</h1>
-    <form method="post">
-      {% csrf_token %}
-      {{ form.as_p }}
-      <button type="submit">Save</button>
-      <a href="{% url 'task_list' %}">Cancel</a>
-    </form>
+    <div class="main-content">
+        <h1>{% if form.instance.pk %}Edit Task{% else %}Add Task{% endif %}</h1>
+
+        <div class="form-container">
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <button type="submit">Save</button>
+                <a href="{% url 'task_list' %}" class="btn-cancel">Cancel</a>
+            </form>
+        </div>
+    </div>
 </body>
 </html>
