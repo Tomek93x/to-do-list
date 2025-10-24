@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO List</title>
+</head>
+<body>
+    {% include "sidebar.html" %}
+
+    <h1>TODO list</h1>
+    <a href="{% url 'add_task' %}">Add task</a>
+
+    <ul>
+    {% for task in tasks %}
+      <li>
+        <strong>{{ task.content }}</strong>
+        {% if not task.is_done %}
+          <span style="color:red;">Not done</span>
+          <form method="post" action="{% url 'toggle_task_status' task.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Complete</button>
+          </form>
+        {% else %}
+          <span style="color:green;">Done</span>
+          <form method="post" action="{% url 'toggle_task_status' task.id %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit">Undo</button>
+          </form>
+        {% endif %}
+        <br>
+        Created: {{ task.datetime }}
+        {% if task.deadline %}
+          <br>Deadline: {{ task.deadline }}
+        {% endif %}
+        <br>
+        Tags: {% for tag in task.tags.all %}{{ tag.name }}{% if not forloop.last %}, {% endif %}{% endfor %}
+        <br>
+        <a href="{% url 'update_task' task.id %}">Update</a> |
+        <a href="{% url 'delete_task' task.id %}">Delete</a>
+      </li>
+    {% endfor %}
+    </ul>
+</body>
+</html>
